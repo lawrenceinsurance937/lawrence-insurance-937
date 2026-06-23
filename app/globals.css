@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme palettes (RGB channel triplets, consumed by tailwind.config.ts) ──
+   .theme-warm = GlobalGuard look (emerald + orange + cream)
+   .theme-blue = Classic trust look (blue on white)                          */
+:root,
+.theme-warm {
+  --c-navy: 30 122 97;
+  --c-navy-900: 14 58 46;
+  --c-navy-800: 21 90 71;
+  --c-navy-700: 42 146 119;
+  --c-teal: 30 122 97;
+  --c-teal-600: 21 97 76;
+  --c-teal-500: 42 146 119;
+  --c-gold: 199 106 34;
+  --c-gold-400: 226 133 58;
+  --c-gold-600: 165 83 26;
+  --c-cream: 247 241 231;
+  --c-ink: 36 31 24;
+}
+
+.theme-blue {
+  --c-navy: 24 87 192;
+  --c-navy-900: 10 42 94;
+  --c-navy-800: 16 62 134;
+  --c-navy-700: 44 111 214;
+  --c-teal: 43 108 212;
+  --c-teal-600: 31 95 196;
+  --c-teal-500: 59 130 230;
+  --c-gold: 22 96 204;
+  --c-gold-400: 44 116 224;
+  --c-gold-600: 17 79 170;
+  --c-cream: 245 248 253;
+  --c-ink: 15 34 54;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: rgb(var(--c-cream));
+  color: rgb(var(--c-ink));
+  -webkit-font-smoothing: antialiased;
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  /* Pill buttons. Pair a trailing <span class="cta-ico">→</span> for the
+     GlobalGuard circular-arrow look. */
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-gold pl-6 pr-2 py-2 font-semibold text-white shadow-card transition hover:bg-gold-400 hover:shadow-lift active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-white/40 pl-6 pr-2 py-2 font-semibold text-white transition hover:bg-white/10;
+  }
+  .btn-white {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full bg-white pl-6 pr-2 py-2 font-semibold text-navy shadow-card transition hover:bg-white/90 active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-full border border-navy/20 pl-6 pr-2 py-2 font-semibold text-navy transition hover:border-navy/50 hover:bg-navy/[0.04];
+  }
+  /* Circular arrow chip that sits inside a pill button */
+  .cta-ico {
+    @apply ml-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/25 text-[0.95em] leading-none;
+  }
+  .btn-outline .cta-ico,
+  .btn-white .cta-ico {
+    @apply bg-gold text-white;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full bg-teal/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-teal-600;
+  }
+  .h-display {
+    @apply font-display font-extrabold tracking-[-0.02em];
+  }
+  /* Hand-drawn orange circle highlight around a hero word */
+  .ink-circle {
+    @apply relative inline-block text-navy;
+  }
+  .ink-circle::after {
+    content: "";
+    @apply pointer-events-none absolute -inset-x-2 -inset-y-1 rounded-[50%] border-[2.5px] border-gold;
+    transform: rotate(-2deg);
+  }
+}

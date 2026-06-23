@@ -1,0 +1,86 @@
+"use client";
+
+import { useState } from "react";
+
+const coverageOptions = ["$100,000", "$250,000", "$500,000", "$1,000,000", "$2,000,000"];
+
+export default function QuoteWidget() {
+  const [smoker, setSmoker] = useState("Non-smoker");
+  const [age, setAge] = useState("");
+  const [coverage, setCoverage] = useState("$250,000");
+  const [submitted, setSubmitted] = useState(false);
+
+  return (
+    <div className="rounded-xl2 border border-navy/10 bg-white p-6 shadow-lift sm:p-8">
+      <div className="mb-5 flex items-center gap-3">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-teal/10 text-teal-600">⚡</span>
+        <div>
+          <p className="font-display text-lg font-bold text-navy">See your price in 60 seconds</p>
+          <p className="text-sm text-ink/60">No exam. No obligation. No spam.</p>
+        </div>
+      </div>
+
+      {submitted ? (
+        <div className="rounded-lg bg-teal/5 p-5 text-center">
+          <p className="font-display text-lg font-bold text-navy">Got it — thanks! 🎉</p>
+          <p className="mt-1 text-sm text-ink/70">
+            Antwan will text you a real quote shortly. Prefer to talk now? Call/text{" "}
+            <a href="tel:+19375547159" className="font-semibold text-teal-600">(937) 554-7159</a>.
+          </p>
+        </div>
+      ) : (
+        <form
+          className="grid gap-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSubmitted(true);
+          }}
+        >
+          <div className="grid grid-cols-2 gap-4">
+            <label className="text-sm font-semibold text-navy">
+              I'm a…
+              <select
+                value={smoker}
+                onChange={(e) => setSmoker(e.target.value)}
+                className="mt-1.5 w-full rounded-lg border border-navy/15 bg-white px-3 py-2.5 font-normal text-ink focus:border-teal focus:outline-none"
+              >
+                <option>Non-smoker</option>
+                <option>Smoker</option>
+              </select>
+            </label>
+            <label className="text-sm font-semibold text-navy">
+              Age
+              <input
+                type="number"
+                min={18}
+                max={85}
+                value={age}
+                onChange={(e) => setAge(e.target.value)}
+                placeholder="42"
+                className="mt-1.5 w-full rounded-lg border border-navy/15 bg-white px-3 py-2.5 font-normal text-ink focus:border-teal focus:outline-none"
+              />
+            </label>
+          </div>
+          <label className="text-sm font-semibold text-navy">
+            Coverage I want
+            <select
+              value={coverage}
+              onChange={(e) => setCoverage(e.target.value)}
+              className="mt-1.5 w-full rounded-lg border border-navy/15 bg-white px-3 py-2.5 font-normal text-ink focus:border-teal focus:outline-none"
+            >
+              {coverageOptions.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+          </label>
+          <button type="submit" className="btn-gold w-full !pl-4">
+            See My Price <span className="cta-ico">→</span>
+          </button>
+          <p className="text-center text-xs text-ink/50">
+            Your info is private and never sold. By submitting you agree to be contacted about your quote.
+          </p>
+        </form>
+      )}
+    </div>
+  );
+}
