@@ -1,13 +1,9 @@
 import QuoteWidget from "@/components/QuoteWidget";
 import MobileBar from "@/components/MobileBar";
-
-const nav = [
-  ["Products", "#products"],
-  ["Why Independent", "#why"],
-  ["About", "#about"],
-  ["Reviews", "#reviews"],
-  ["FAQ", "#faq"],
-];
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
+import Carriers from "@/components/Carriers";
+import FinalCta from "@/components/FinalCta";
 
 const relief = [
   { icon: "🩺", title: "No medical exam", body: "Most policies are approved with a few health questions — often in minutes, not weeks." },
@@ -22,14 +18,15 @@ const steps = [
 ];
 
 const products = [
-  { tag: "Most popular", title: "Term Life", body: "Big coverage, low cost. Protect your income and family for 10–30 years — no exam." },
-  { tag: "Ages 45–85", title: "Whole Life & Final Expense", body: "Never expires, builds cash value. Cover funeral costs and leave a little behind." },
-  { tag: "Homeowners", title: "Mortgage Protection", body: "Pay off the house if something happens to you, so your family keeps their home." },
-  { tag: "Living benefits", title: "IUL / Cash Value", body: "Life insurance that grows tax-advantaged cash value you can use while you're living." },
-  { tag: "Guaranteed", title: "Guaranteed Issue", body: "Been declined or have health issues? Coverage with no health questions — guaranteed." },
+  { tag: "Most popular", title: "Term Life", href: "/term-life-insurance", body: "Big coverage, low cost. Protect your income and family for 10–30 years — no exam." },
+  { tag: "Ages 45–85", title: "Final Expense", href: "/final-expense-insurance", body: "No-exam whole life that covers funeral and burial costs so your family doesn't have to." },
+  { tag: "Homeowners", title: "Mortgage Protection", href: "/mortgage-protection", body: "Pay off the house if something happens to you, so your family keeps their home." },
+  { tag: "Living benefits", title: "IUL / Cash Value", href: "/iul-cash-value", body: "Life insurance that grows tax-advantaged cash value you can use while you're living." },
+  { tag: "Lifelong", title: "Whole Life", href: "/whole-life-insurance", body: "Never expires, locked-in rate, builds cash value. Leave something behind for good." },
+  { tag: "Guaranteed", title: "Guaranteed Issue", href: "/guaranteed-issue", body: "Been declined or have health issues? Coverage with no health questions — guaranteed." },
 ];
 
-const carriers = ["Ethos", "Banner Life", "Protective", "Ameritas", "Mutual of Omaha", "North American", "TruStage", "Foresters"];
+const carriers = ["Ethos", "Banner Life", "Protective", "Ameritas", "Mutual of Omaha"];
 
 const awards = [
   ["A+", "Carrier ratings"],
@@ -37,12 +34,6 @@ const awards = [
   ["10 min", "Typical quote"],
   ["937", "Local to Dayton"],
   ["$0", "Cost to use me"],
-];
-
-const reviews = [
-  { name: "Tasha M.", area: "Kettering", quote: "Antwan made it so easy. No exam, and he found me a better rate than the company I'd been with for years." },
-  { name: "Derrick W.", area: "Huber Heights", quote: "I'd been putting this off forever. He explained term vs. whole life in plain English and I was covered the same week." },
-  { name: "Linda & Ray", area: "Beavercreek", quote: "We got final expense coverage for both of us, no hassle. He actually called us back. That's rare these days." },
 ];
 
 const faqs = [
@@ -57,26 +48,7 @@ export default function Home() {
   return (
     <main className="pb-16 lg:pb-0">
       <MobileBar />
-
-      {/* NAV */}
-      <header className="absolute inset-x-0 top-0 z-40">
-        <div className="container-x flex items-center justify-between py-5">
-          <a href="#" className="flex items-center gap-2.5 text-navy">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold font-display text-sm font-extrabold text-white">937</span>
-            <span className="font-display text-lg font-bold leading-tight">Lawrence Insurance</span>
-          </a>
-          <nav className="hidden items-center gap-7 lg:flex">
-            {nav.map(([label, href]) => (
-              <a key={label} href={href} className="text-sm font-medium text-ink/70 transition hover:text-navy">
-                {label}
-              </a>
-            ))}
-            <a href="#quote" className="btn-gold !py-1.5 !pl-5 !text-sm">
-              Get My Free Quote <span className="cta-ico !h-7 !w-7">→</span>
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader variant="overlay" />
 
       {/* HERO */}
       <section className="relative overflow-hidden bg-cream text-ink">
@@ -207,14 +179,15 @@ export default function Home() {
             <h2 className="h-display mt-4 text-3xl text-ink sm:text-4xl">
               Coverage for <span className="text-navy">wherever you are in life.</span>
             </h2>
-            <p className="mt-4 text-lg text-ink/70">Five ways I protect Dayton families. Not sure which fits? That's literally my job — just ask.</p>
+            <p className="mt-4 text-lg text-ink/70">Six ways I protect Dayton families. Not sure which fits? That's literally my job — just ask.</p>
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((p, i) => {
               const featured = i === 1;
               return (
-                <div
+                <a
                   key={p.title}
+                  href={p.href}
                   className={`group flex flex-col rounded-xl2 border p-6 shadow-card transition hover:shadow-lift ${
                     featured ? "border-navy bg-navy text-white" : "border-navy/10 bg-white"
                   }`}
@@ -231,7 +204,7 @@ export default function Home() {
                   <span className={`mt-4 text-sm font-semibold transition group-hover:translate-x-0.5 ${featured ? "text-white" : "text-gold-600"}`}>
                     Learn more →
                   </span>
-                </div>
+                </a>
               );
             })}
             <div className="flex flex-col justify-center rounded-xl2 border border-navy/15 bg-white p-6">
@@ -279,26 +252,19 @@ export default function Home() {
       </section>
 
       {/* CARRIERS */}
-      <section className="bg-navy py-14 text-white">
-        <div className="container-x text-center">
-          <h2 className="font-display text-xl font-bold">I shop the names you trust.</h2>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
-            {carriers.map((c) => (
-              <span key={c} className="font-display text-lg font-semibold text-white/60">{c}</span>
-            ))}
-          </div>
-          <p className="mt-6 text-sm text-white/50">…and 30+ more, so you always get a real comparison.</p>
-        </div>
-      </section>
+      <Carriers />
 
       {/* ABOUT */}
       <section id="about" className="scroll-mt-20 bg-cream py-20">
         <div className="container-x grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="relative">
-            <div className="aspect-[4/5] overflow-hidden rounded-xl2 bg-gradient-to-br from-navy to-navy-700 shadow-lift">
-              <div className="flex h-full items-center justify-center text-white/40">
-                <span className="text-sm">[ Photo of Antwan ]</span>
-              </div>
+            <div className="aspect-[7/6] overflow-hidden rounded-xl2 bg-navy shadow-lift">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/antwan-lawrence.jpg"
+                alt="Antwan Lawrence, independent life insurance agent in Dayton, Ohio, with his wife"
+                className="h-full w-full object-cover object-center"
+              />
             </div>
             <div className="absolute -bottom-4 -right-4 flex h-20 w-20 flex-col items-center justify-center rounded-2xl bg-gold font-display text-white shadow-lift">
               <span className="text-2xl font-extrabold leading-none">937</span>
@@ -319,38 +285,12 @@ export default function Home() {
               right here in Dayton, and I'll make this simple.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              {["Licensed in Ohio", "Based in Dayton", "Families protected: ___"].map((chip) => (
+              {["Licensed in Ohio", "Based in Dayton"].map((chip) => (
                 <span key={chip} className="rounded-full border border-navy/15 bg-white px-4 py-2 text-sm font-semibold text-navy">{chip}</span>
               ))}
             </div>
             <a href="#quote" className="btn-gold mt-7">
               Book a 15-min call <span className="cta-ico">→</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* REVIEWS */}
-      <section id="reviews" className="scroll-mt-20 bg-white py-20">
-        <div className="container-x">
-          <div className="text-center">
-            <span className="eyebrow">⭐ 4.9 on Google</span>
-            <h2 className="h-display mt-4 text-3xl text-ink sm:text-4xl">
-              Dayton families <span className="text-navy">trust Antwan.</span>
-            </h2>
-          </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {reviews.map((r) => (
-              <div key={r.name} className="rounded-xl2 border border-navy/10 bg-cream p-6 shadow-card">
-                <div className="text-gold">★★★★★</div>
-                <p className="mt-3 text-ink/80">"{r.quote}"</p>
-                <p className="mt-4 text-sm font-semibold text-navy">{r.name} · <span className="font-normal text-ink/55">{r.area}</span></p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-9 text-center">
-            <a href="#" className="btn-outline">
-              Read all reviews on Google <span className="cta-ico">→</span>
             </a>
           </div>
         </div>
@@ -395,63 +335,10 @@ export default function Home() {
       </section>
 
       {/* FINAL CTA */}
-      <section className="bg-navy py-20 text-white">
-        <div className="container-x text-center">
-          <h2 className="h-display mx-auto max-w-2xl text-3xl sm:text-4xl">
-            Your family deserves to be protected. Let's make it simple.
-          </h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-white/75">
-            Free quote, no exam for most policies, no pressure. It takes about 10 minutes.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <a href="#quote" className="btn-white">
-              Get My Free Quote <span className="cta-ico">→</span>
-            </a>
-            <a href="tel:+19375547159" className="btn-ghost">Call or Text (937) 554-7159</a>
-          </div>
-        </div>
-      </section>
+      <FinalCta />
 
       {/* FOOTER */}
-      <footer className="bg-navy-900 py-12 text-white/70">
-        <div className="container-x grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <div className="flex items-center gap-2.5 text-white">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gold font-display text-sm font-extrabold text-white">937</span>
-              <span className="font-display font-bold">Lawrence Insurance</span>
-            </div>
-            <p className="mt-3 text-sm">Independent life insurance for Dayton families. No exam, no pressure.</p>
-          </div>
-          <div>
-            <p className="font-display font-semibold text-white">Coverage</p>
-            <ul className="mt-3 space-y-1.5 text-sm">
-              <li>Term Life</li><li>Whole Life & Final Expense</li><li>Mortgage Protection</li><li>IUL / Cash Value</li><li>Guaranteed Issue</li>
-            </ul>
-          </div>
-          <div>
-            <p className="font-display font-semibold text-white">Serving the 937</p>
-            <p className="mt-3 text-sm">Dayton · Kettering · Beavercreek · Centerville · Huber Heights · Springfield · Miamisburg · Vandalia · Fairborn · Xenia</p>
-          </div>
-          <div>
-            <p className="font-display font-semibold text-white">Contact</p>
-            <p className="mt-3 text-sm">
-              📞 <a href="tel:+19375547159" className="hover:text-white">(937) 554-7159</a>
-              <br />✉️ <a href="mailto:lawrenceinsurance937@gmail.com" className="hover:text-white">lawrenceinsurance937@gmail.com</a>
-            </p>
-            <a href="#quote" className="btn-white mt-4 !py-1.5 !pl-5 !text-sm">
-              Free Quote <span className="cta-ico !h-7 !w-7">→</span>
-            </a>
-          </div>
-        </div>
-        <div className="container-x mt-10 border-t border-white/10 pt-6 text-xs text-white/45">
-          <p>
-            Antwan Lawrence · Licensed Insurance Agent · Ohio Lic #_____. Not affiliated with or endorsed by any single
-            insurer. Coverage is subject to underwriting and approval; rates shown are estimates and not a guarantee of
-            coverage or price.
-          </p>
-          <p className="mt-3">© {2026} Lawrence Insurance 937 · Privacy Policy · Terms · TCPA Disclosure</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

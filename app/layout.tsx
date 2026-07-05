@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import ThemeToggle from "@/components/ThemeToggle";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const jakarta = Plus_Jakarta_Sans({
@@ -15,6 +14,9 @@ export const metadata: Metadata = {
   title: "Life Insurance in Dayton, OH | No-Exam Coverage | Antwan Lawrence",
   description:
     "Independent Dayton life insurance agent Antwan Lawrence shops 30+ companies for term, whole life, final expense & mortgage protection — no medical exam, covered in about 10 minutes. Free quote.",
+  // Preview deploy — not launch-ready (license #, testimonials still placeholders).
+  // REMOVE at launch, same convention as the other Tier 1 preview sites.
+  robots: { index: false, follow: false },
   openGraph: {
     title: "Life Insurance in Dayton, OH | Antwan Lawrence",
     description:
@@ -38,19 +40,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`theme-warm ${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{var t=localStorage.getItem('ali-theme')||'warm';var e=document.documentElement;e.classList.remove('theme-warm','theme-blue');e.classList.add('theme-'+t)}catch(e){}",
-          }}
-        />
-      </head>
+    <html lang="en" className={`theme-blue ${inter.variable} ${jakarta.variable}`} suppressHydrationWarning>
+      <head />
       <body className="font-sans">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
-        <ThemeToggle />
       </body>
     </html>
   );
