@@ -14,9 +14,6 @@ export const metadata: Metadata = {
   title: "Life Insurance in Dayton, OH | No-Exam Coverage | Antwan Lawrence",
   description:
     "Independent Dayton life insurance agent Antwan Lawrence shops 30+ companies for term, whole life, final expense & mortgage protection — no medical exam, covered in about 10 minutes. Free quote.",
-  // Preview deploy — not launch-ready (license #, testimonials still placeholders).
-  // REMOVE at launch, same convention as the other Tier 1 preview sites.
-  robots: { index: false, follow: false },
   openGraph: {
     title: "Life Insurance in Dayton, OH | Antwan Lawrence",
     description:
