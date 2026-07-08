@@ -5,6 +5,8 @@ import { useState } from "react";
 const coverageOptions = ["$100,000", "$250,000", "$500,000", "$1,000,000", "$2,000,000"];
 
 export default function QuoteWidget() {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
   const [smoker, setSmoker] = useState("Non-smoker");
   const [age, setAge] = useState("");
   const [coverage, setCoverage] = useState("$250,000");
@@ -64,6 +66,34 @@ export default function QuoteWidget() {
               <input name="bot-field" />
             </label>
           </p>
+          <div className="grid grid-cols-2 gap-4">
+            <label className="text-sm font-semibold text-navy">
+              Name
+              <input
+                type="text"
+                name="name"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Jane Smith"
+                autoComplete="name"
+                className="mt-1.5 w-full rounded-lg border border-navy/15 bg-white px-3 py-2.5 font-normal text-ink focus:border-teal focus:outline-none"
+              />
+            </label>
+            <label className="text-sm font-semibold text-navy">
+              Phone
+              <input
+                type="tel"
+                name="phone"
+                required
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="(937) 555-0100"
+                autoComplete="tel"
+                className="mt-1.5 w-full rounded-lg border border-navy/15 bg-white px-3 py-2.5 font-normal text-ink focus:border-teal focus:outline-none"
+              />
+            </label>
+          </div>
           <div className="grid grid-cols-2 gap-4">
             <label className="text-sm font-semibold text-navy">
               I'm a…
