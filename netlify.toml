@@ -1,3 +1,10 @@
 [build]
   command = "npm run build"
   publish = "out"
+
+[build.environment]
+  # Site is a pure static export (next.config.mjs: output "export"). Without this,
+  # Netlify auto-attaches the Next.js Runtime whenever it sees "next" in package.json,
+  # which routes every request (including form POSTs) through Next's own handler
+  # instead of serving flat static files -- breaking Netlify Forms detection/processing.
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
