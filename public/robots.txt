@@ -1,3 +1,2 @@
-# Preview deploy — not launch-ready yet. REMOVE this Disallow before public launch.
 User-agent: *
-Disallow: /
+Allow: /
